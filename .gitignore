@@ -93,3 +93,9 @@
 /VoicemeeterClient/x64
 
 # /Wiki/
+
+# Extra binary artifacts
+*.dll
+*.msi
+*.zip
+*.7z
