@@ -28,7 +28,7 @@ jobs:
         env:
           DEST_TOKEN: ${{ secrets.MIRROR_PUSH_TOKEN }}
         run: |
-          git remote set-url origin https://x-access-token:${DEST_TOKEN}@github.com/SEU_USUARIO/equalizerapo-mirror.git
+          git remote set-url origin https://x-access-token:${DEST_TOKEN}@github.com/AAdvack/equalizerapo-mirror.git
           git push origin main --tags
 " instructions">
 GitHub Actions workflow for periodic mirror sync.
