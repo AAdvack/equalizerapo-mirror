@@ -1,3 +1,4 @@
+
 name: Mirror sync
 
 on:
@@ -8,6 +9,7 @@ on:
 jobs:
   sync:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout destination
         uses: actions/checkout@v4
@@ -16,7 +18,7 @@ jobs:
 
       - name: Add reference mirror
         run: |
-          git remote add upstream https://github.com/mirror/equalizerapo.git || true
+          git remote add upstream https://github.com/mirror/equalizerapo.git 2>/dev/null || git remote set-url upstream https://github.com/mirror/equalizerapo.git
           git fetch upstream --tags
 
       - name: Fast-forward main
@@ -30,5 +32,3 @@ jobs:
         run: |
           git remote set-url origin https://x-access-token:${DEST_TOKEN}@github.com/AAdvack/equalizerapo-mirror.git
           git push origin main --tags
-" instructions">
-GitHub Actions workflow for periodic mirror sync.
