@@ -1,4 +1,3 @@
-
 name: Mirror sync
 
 on:
@@ -24,7 +23,7 @@ jobs:
       - name: Fast-forward main
         run: |
           git checkout main
-          git merge upstream/main --ff-only
+          git merge upstream/master --ff-only
 
       - name: Push to destination
         env:
